@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Builder Criadas V5.8.2</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+</head>
+<body>
+<header>
+  <h1>Prompt Builder Criadas V5.8.2</h1>
+  <p>Versión limpia: generación estable, referencias externas, presets, color book puro, composición narrativa y mirada.</p>
+</header>
+<main>
+  <nav class="tabs">
+    <button data-tab="ref" class="active">Referencias</button>
+    <button data-tab="uniforme">Uniforme</button>
+    <button data-tab="escena">Escena</button>
+    <button data-tab="foto">Fotografía</button>
+    <button data-tab="presets">Presets</button>
+    <button data-tab="prompt">Prompt</button>
+  </nav>
+
+  <section id="tab-ref" class="tab active">
+    <h2>Referencias externas</h2>
+    <label>Sistema de referencias<select id="referenceSystem"><option value="single">Una referencia externa</option><option value="double">Dos referencias externas manuales</option></select></label>
+    <p class="note">Orden de imágenes: primera imagen = personaje principal; segunda imagen = personaje secundario.</p>
+    <div class="grid">
+      <label>Nombre principal<input id="externalName" value="Criada externa"></label>
+      <label>Edad principal<input id="externalAge" placeholder="48"></label>
+      <label>Rol principal<input id="externalRole" value="Criada / servicio doméstico"></label>
+    </div>
+    <label>Perfil físico principal<textarea id="externalProfile" placeholder="Rasgos relevantes de la referencia principal"></textarea></label>
+    <label>Nota de referencia principal<textarea id="externalNote"></textarea></label>
+
+    <div id="secondaryBox">
+      <h3>Referencia secundaria</h3>
+      <div class="grid">
+        <label>Nombre secundario<input id="secondaryName" placeholder="Blanca Ribalta"></label>
+        <label>Edad secundaria<input id="secondaryAge" placeholder="58"></label>
+        <label>Rol secundario<input id="secondaryRole" placeholder="Señora de la casa / miembro de la familia"></label>
+      </div>
+      <label>Perfil físico secundario<textarea id="secondaryProfile"></textarea></label>
+      <label>Relación<select id="relationship"><option value="serving">La criada sirve al personaje secundario</option><option value="receiving instructions from">La criada recibe instrucciones del personaje secundario</option><option value="standing near">La criada está junto al personaje secundario</option><option value="observed by">La criada es observada por el personaje secundario</option></select></label>
+      <label>Nota secundaria<textarea id="secondaryNote"></textarea></label>
+    </div>
+  </section>
+
+  <section id="tab-uniforme" class="tab">
+    <h2>Uniforme</h2>
+    <div class="grid">
+      <label>Tipo de uniforme<select id="uniformType"></select></label>
+      <label>Delantal<select id="apronType"></select></label>
+      <label>Tejido<select id="fabric"></select></label>
+      <label>Color principal<select id="color"></select></label>
+      <label>Color secundario<select id="secondaryColor"></select></label>
+      <label>Peinado<select id="hairstyle"></select></label>
+      <label>Medias<select id="stockings"></select></label>
+      <label>Densidad medias<select id="hosieryDensity"></select></label>
+      <label>Estado del uniforme<select id="uniformCondition"></select></label>
+      <label>Condición del uniforme<select id="uniformCleanliness"></select></label>
+    </div>
+  </section>
+
+  <section id="tab-escena" class="tab">
+    <h2>Escena</h2>
+    <div class="grid">
+      <label>Localización<select id="location"></select></label>
+      <label>Actividad<select id="activity"></select></label>
+      <label>Momento narrativo<select id="moment"></select></label>
+      <label>Luz<select id="light"></select></label>
+      <label>Mascotas<select id="pets"></select></label>
+      <label>Estado emocional<select id="emotion"></select></label>
+    </div>
+  </section>
+
+  <section id="tab-foto" class="tab">
+    <h2>Fotografía / estilo</h2>
+    <div class="grid">
+      <label>Plano<select id="shot"></select></label>
+      <label>Formato<select id="format"></select></label>
+      <label>Destino publicación<select id="publicationTarget"></select></label>
+      <label>Composición<select id="composition"></select></label>
+      <label>Composición narrativa<select id="narrativeComposition"></select></label>
+      <label>Dirección de mirada<select id="gazeDirection"></select></label>
+      <label>Cámara<select id="camera"></select></label>
+      <label>Ángulo de cámara<select id="cameraAngle"></select></label>
+      <label>Lente<select id="lens"></select></label>
+      <label>Tipo de captura<select id="captureType"></select></label>
+      <label>Estilo visual<select id="photoStyle"></select></label>
+      <label>Tratamiento visual<select id="visualTreatment"></select></label>
+      <label>Realismo doméstico<select id="domesticRealism"></select></label>
+      <label>Estado de la casa<select id="residenceState"></select></label>
+      <label>Texto superpuesto<select id="textOverlay"></select></label>
+      <label>Texto personalizado<input id="customOverlayText"></label>
+    </div>
+  </section>
+
+  <section id="tab-presets" class="tab">
+    <h2>Presets</h2>
+    <div class="actions">
+      <button id="savePreset" type="button">Guardar preset</button>
+      <button id="loadPreset" type="button">Cargar preset</button>
+      <button id="deletePreset" type="button">Eliminar preset</button>
+      <button id="exportPreset" type="button">Exportar preset</button>
+      <button id="importPreset" type="button">Importar preset</button>
+    </div>
+    <label>Presets guardados<select id="presetList"></select></label>
+    <label>JSON de preset<textarea id="presetBox"></textarea></label>
+    <p class="note">Los presets se guardan localmente en este navegador.</p>
+  </section>
+
+  <section id="tab-prompt" class="tab">
+    <h2>Prompt generado</h2>
+    <div class="actions">
+      <button id="generate" type="button">Generar prompt</button>
+      <button id="randomConservative" type="button">Aleatorio conservador</button>
+      <button id="randomBalanced" type="button">Aleatorio equilibrado</button>
+      <button id="randomCreative" type="button">Aleatorio creativo</button>
+      <button id="copy" type="button">Copiar</button>
+      <button id="download" type="button">Descargar TXT</button>
+    </div>
+    <textarea id="output"></textarea>
+    <h3>Negative prompt</h3>
+    <textarea id="negativeOutput"></textarea>
+    <p id="status" class="small"></p>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

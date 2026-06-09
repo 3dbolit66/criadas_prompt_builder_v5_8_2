@@ -1,0 +1,15 @@
+{
+  "name": "Prompt Builder Criadas V5.8.2",
+  "short_name": "Criadas V5.8.2",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f5f1ea",
+  "theme_color": "#8b6f57",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
